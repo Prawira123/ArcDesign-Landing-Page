@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Carousel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for sliding (Tailwind doesn't cover translateX transitions fully) */
+        .carousel-track {
+            transition: transform 0.5s ease-in-out;
+        }
+        .slide {
+            min-width: 100%;
+            height: 100%;
+        }
+        .dot.active {
+            background-color: white;
+        }
+        .dot:not(.active) {
+            background-color: rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+        
+        <!-- Carousel Container -->
+        <div class="max-w-full h-[500px] rounded-3xl relative shadow-[0_10px_10px_rgba(0,0,0,0.1)] overflow-hidden">
+            <!-- Slide Track -->
+            <div id="carousel-track" class="carousel-track flex absolute inset-0">
+                <!-- Slide 1 -->
+                <div class="slide bg-[url('img/c1.jpg')] bg-cover bg-center rounded-3xl flex-shrink-0"></div>
+                <!-- Slide 2 -->
+                <div class="slide bg-[url('img/c2.jpg')] bg-cover bg-center rounded-3xl flex-shrink-0"></div>
+                <!-- Slide 3 -->
+                <div class="slide bg-[url('img/c3.jpg')] bg-cover bg-center rounded-3xl flex-shrink-0"></div>
+            </div>
+
+            <!-- Pagination Dots -->
+            <div class="absolute bottom-5 left-1/2 transform -translate-x-1/2 flex items-center space-x-2 bg-white/20 backdrop-blur-md rounded-full p-2">
+                <div class="dot w-3 h-3 rounded-full cursor-pointer transition-colors" data-slide="0"></div>
+                <div class="dot w-3 h-3 rounded-full cursor-pointer transition-colors" data-slide="1"></div>
+                <div class="dot w-3 h-3 rounded-full cursor-pointer transition-colors" data-slide="2"></div>
+            </div>
+
+            <!-- Previous Button -->
+            <button id="previous" class="bg-white w-auto h-auto rounded-full shadow-[-1px_6px_13px_rgba(0,0,0,0.2)] p-4 cursor-pointer hover:scale-105 transition-all duration-500 ease-in-out absolute left-2 top-1/2 transform -translate-y-1/2 z-10" aria-label="Previous slide">
+                <svg class="w-6 h-6 text-gray-800" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12l4-4m-4 4 4 4"/>
+                </svg>
+            </button>
+
+            <!-- Next Button -->
+            <button id="next" class="bg-white w-auto h-auto rounded-full shadow-[1px_6px_13px_rgba(0,0,0,0.2)] p-4 cursor-pointer hover:scale-105 transition-all duration-500 ease-in-out absolute right-2 top-1/2 transform -translate-y-1/2 z-10" aria-label="Next slide">
+                <svg class="w-6 h-6 text-gray-800" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Carousel logic
+        const track = document.getElementById('carousel-track');
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const prevBtn = document.getElementById('previous');
+        const nextBtn = document.getElementById('next');
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+        let autoInterval;
+        let startX = 0; // For touch/swipe
+
+        function updateCarousel(index) {
+            const translateX = -index * 100; // Move track by 100% width per slide
+            track.style.transform = `translateX(${translateX}%)`;
+
+            // Update dots
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            const nextIndex = (currentSlide + 1) % totalSlides;
+            updateCarousel(nextIndex);
+        }
+
+        function prevSlide() {
+            const prevIndex = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel(prevIndex);
+        }
+
+        // Event listeners for buttons
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        // Dots clickable
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => updateCarousel(index));
+        });
+
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // Touch/Swipe support for mobile
+        const carousel = document.querySelector('.max-w-full'); // Outer container
+        carousel.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+        });
+        carousel.addEventListener('touchend', (e) => {
+            const endX = e.changedTouches[0].clientX;
+            const diffX = startX - endX;
+            if (Math.abs(diffX) > 50) { // Threshold for swipe
+                if (diffX > 0) nextSlide(); // Swipe left -> next
+                else prevSlide(); // Swipe right -> prev
+            }
+        });
+
+        // Auto-advance every 4 seconds (pause on hover)
+        function startAuto() {
+            autoInterval = setInterval(nextSlide, 4000);
+        }
+        function stopAuto() {
+            clearInterval(autoInterval);
+        }
+        startAuto();
+        carousel.addEventListener('mouseenter', stopAuto);
+        carousel.addEventListener('mouseleave', startAuto);
+
+        // Initialize
+        updateCarousel(0);
+    </script>
+</body>
+</html>

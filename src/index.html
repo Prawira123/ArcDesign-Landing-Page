@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="./output.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <title>ArcDesign.Std</title>
+    <style>
+        /* Custom styles for sliding (Tailwind doesn't cover translateX transitions fully) */
+        .carousel-track {
+            transition: transform 0.5s ease-in-out;
+        }
+        .slide {
+            min-width: 100%;
+            height: 100%;
+        }
+        .dot.active {
+            background-color: white;
+        }
+        .dot:not(.active) {
+            background-color: rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+<body class="relative p-0 m-0">
+    <header class=" fixed z-50 mx-20 px-10 py-5 border-b-2 border-[#BBA867]/30 bg-white/20 backdrop-blur rounded-full top-10 w-[90%]" data-aos="fade-down" data-aos-duration="1500">
+        <div class="flex items-center justify-between w-full">
+        <h2 class="font[350] text-2xl hover:scale-105 transition-all duration-500 ease-in-out cursor-pointer hover:text-shadow-[0_6px_13px_rgba(0,0,0,0.2)] font-serif ">ArcDesign.<span class="font-bold text-[#BBA867]">Std</span></h2>
+        <nav class="flex space-x-5 font-semibold font-sans">
+            <a href="#about" class="relative after:w-0 hover:after:w-full after:h-1 after:absolute after:block after:rounded-full after:transition-all after:duration-500 cursor-pointer after:ease-in-out after:bg-[#BBA867] focus:after:w-full">About</a>
+            <a href="#ourService" class=" relative after:w-0 hover:after:w-[92px] after:h-1 after:absolute after:block after:rounded-full after:transition-all after:duration-500 cursor-pointer after:ease-in-out after:bg-[#BBA867] focus:after:w-full">Our Services</a>
+            <a href="#portfolio" class=" relative after:w-0 hover:after:w-[55px] after:h-1 after:absolute after:block after:rounded-full after:transition-all after:duration-500 cursor-pointer after:ease-in-out after:bg-[#BBA867] focus:after:w-full">Project</a>
+            <a href="#testimonial" class=" relative after:w-0 hover:after:w-[90px] after:h-1 after:absolute after:block after:rounded-full after:transition-all after:duration-500 cursor-pointer after:ease-in-out after:bg-[#BBA867] focus:after:w-full">Testimonials</a>
+        </nav>
+        <button class="flex items-center space-x-2 rounded-full bg-black pl-3 pr-2 py-2  shadow-[0_4px_13px_rgba(0,0,0,0.3)] hover:scale-105 transition-all duration-500 ease-in-out cursor-pointer">
+            <span class="text-white">Contact Us</span>
+            <div class=" w-6 h-6 rounded-full bg-white">
+            <svg class="w-6 h-6 text-gray-800 dark:text-black" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4"/>
+            </svg>
+            </div>
+        </button>
+        </div>
+    </header>
+
+    <section id="hero" class=" w-full h-auto mt-40 mx-auto px-50 py-5">
+        <div class=" grid grid-cols-2 gap-4">
+            <div class="relative flex flex-col space-y-4 items-start justify-center w-full 
+                bg-[#fff] shadow-[0_10px_10px_rgba(0,0,0,0.1)] rounded-3xl p-10 overflow-hidden
+                before:content-[''] before:absolute before:top-[-70px] before:left-[-70px] 
+                before:w-[300px] before:h-[300px] before:bg-[#efefef] before:rounded-full before:z-0"  data-aos="fade-right" data-aos-duration="1500">
+
+                <h2 class="font-bold text-6xl font-serif relative z-10">
+                    Designing <span class="text-[#BBA867]">Spaces</span>, 
+                    Building <span class="text-[#BBA867]">Futures</span>
+                </h2>
+
+                <p class="font-light text-[17px] font-sans relative z-10">
+                    ArcDesign.Std menghadirkan solusi arsitektur yang modern, funsional, dan berkelas
+                </p>
+
+                <button class=" flex items-center justify-between pl-4 pr-2 pt-2 pb-2 relative z-10 bg-black text-white rounded-full shadow-[0_4px_13px_rgba(0,0,0,0.17)] hover:scale-105 transition-all duration-500 ease-in-out cursor-pointer text-[16px] mt-10">
+                    Konsultasi gratis!!
+                    <div class=" bg-white p-1 rounded-full ml-1"> 
+                        <svg class="w-7 h-7 text-gray-800 dark:text-black" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4"/>
+                        </svg>
+                    </div>
+                </button>
+            </div>
+            <div class="max-w-full h-[500px] rounded-3xl relative shadow-[0_10px_10px_rgba(0,0,0,0.1)] overflow-hidden" data-aos="fade-left" data-aos-duration="1500">
+            <div id="carousel-track" class="carousel-track flex absolute inset-0">
+                <div class="slide bg-[url('img/c1.jpg')] bg-cover bg-center rounded-3xl flex-shrink-0"></div>
+                <div class="slide bg-[url('img/c2.jpg')] bg-cover bg-center rounded-3xl flex-shrink-0"></div>
+                <div class="slide bg-[url('img/c3.jpg')] bg-cover bg-center rounded-3xl flex-shrink-0"></div>
+            </div>
+
+            <div class="absolute bottom-5 left-1/2 transform -translate-x-1/2 flex items-center space-x-2 bg-white/20 backdrop-blur-md rounded-full p-2">
+                <div class="dot w-3 h-3 rounded-full cursor-pointer transition-colors" data-slide="0"></div>
+                <div class="dot w-3 h-3 rounded-full cursor-pointer transition-colors" data-slide="1"></div>
+                <div class="dot w-3 h-3 rounded-full cursor-pointer transition-colors" data-slide="2"></div>
+            </div>
+
+            <button id="previous" class="bg-white w-auto h-auto rounded-full shadow-[-1px_6px_13px_rgba(0,0,0,0.2)] p-4 cursor-pointer hover:scale-105 transition-all duration-500 ease-in-out absolute left-2 top-1/2 transform -translate-y-1/2 z-10" aria-label="Previous slide">
+                <svg class="w-6 h-6 text-gray-800" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12l4-4m-4 4 4 4"/>
+                </svg>
+            </button>
+
+            <button id="next" class="bg-white w-auto h-auto rounded-full shadow-[1px_6px_13px_rgba(0,0,0,0.2)] p-4 cursor-pointer hover:scale-105 transition-all duration-500 ease-in-out absolute right-2 top-1/2 transform -translate-y-1/2 z-10" aria-label="Next slide">
+                <svg class="w-6 h-6 text-gray-800" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4"/>
+                </svg>
+            </button>
+        </div>
+        </div>
+    </section>
+
+    <section id="about" class="grid grid-cols-3 gap-20 my-20">
+        <div class=" relative max-w-full h-[400px] bg-[url(img/a1.jpg)] rounded-br-4xl rounded-tr-4xl bg-cover bg-center shadow-[10px_13px_27px_rgba(0,0,0,0.2)]"data-aos="fade-right" data-aos-duration="1500">
+            <div class="absolute flex flex-col space-y-2 w-auto h-auto px-5 py-5 bg-black/40 backdrop-blur-sm bottom-[-30px] right-[30px] rounded-3xl text-white text-m shadow-[0_4px_13px_rgba(0,0,0,0.2)]"><span class="font-thin font-serif text-7xl absolute top-[-50px] text-shadow-[0_4px_13px_rgba(0,0,0,0.2)]">10+</span>Years Experience</div>
+        </div>
+        <div class=" flex flex-col space-y-4 items-center justify-center" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="300">
+            <h2 class="text-5xl font-semibold font-serif">Who <span class="text-[#BBA867]"> We Are</span></h2>
+            <p class="text-center ">Dengan pengalaman lebih dari satu dekade, ArcDesign Studio telah dipercaya dalam merancang bangunan ikonik, rumah mewah, hingga proyek urban berskala besar. Kami percaya bahwa setiap desain adalah perpaduan antara seni dan fungsi.</p>
+            <div class=""></div>
+            <div class=""></div>
+        </div>
+        <div class=" relative max-w-full h-[400px] bg-[url(img/a2.jpg)] rounded-bl-4xl rounded-tl-4xl bg-cover bg-center mt-32 shadow-[-10px_13px_25px_rgba(0,0,0,0.2)]" data-aos="fade-left" data-aos-duration="1500">
+             <h1 class="absolute top-[25px] left-[50px] flex flex-col text-[#BBA867]"><span class="font-thin font-serif text-7xl text-black">120+</span> Complete Projects</h1>
+        </div>
+    </section>
+    <section id="service" class="grid grid-cols-5 gap-4 my- px-[200px] w-full h-auto">
+        <div class="row-span-2 flex flex-col items-start justify-center space-y-4 text-justify mr-[20px]" data-aos="fade-right" data-aos-duration="1500">
+            <h2 class="font-serif text-6xl font-semibold text-left">What We <span class="text-[#BBA867] font-semibold">Do</span></h2>
+            <p class="text-left font-semibold">Kami menghadirkan layanan arsitektur dan desain yang menyeluruh, mulai dari perencanaan, pembangunan, hingga pengelolaan proyek.</p>
+        </div>
+        <div class=" relative w-full h-[200px] rounded-3xl col-span-2 shadow-[0_10px_10px_rgba(0,0,0,0.1)] overflow-hidden before:content-[''] before:absolute before:top-[-70px] before:left-[-70px] before:w-[300px] before:h-[300px] before:bg-[#efefef] before:rounded-full before:z-0 flex flex-col items-center justify-center" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="200">
+            <h1 class="absolute top-[-100px] right-[-20px] text-[#BBA867] font-bold font-serif text-[180px]">01</h1>
+            <div class="flex flex-col items-start justify-evenly w-full z-10 p-10 space-y-3">
+                <h2 class="font-bold font-sans text-3xl w-1/2 text-black">Architectural Design</h2>   
+                <p class="font-normal font-sans text-black text-[12px] w-[90%]">Merancang bangunan ikonik dengan pendekatan modern, fungsional, dan estetik. Setiap desain disesuaikan dengan kebutuhan klien.</p> 
+            </div>
+        </div>
+        <div class=" relative w-full h-[200px] rounded-3xl col-span-2 shadow-[0_10px_10px_rgba(0,0,0,0.1)] overflow-hidden before:content-[''] before:absolute before:top-[-70px] before:left-[-70px] before:w-[300px] before:h-[300px] before:bg-[#efefef] before:rounded-full before:z-0 flex flex-col items-center justify-center" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="300">
+            <h1 class="absolute top-[-100px] right-[-20px] text-[#BBA867] font-bold font-serif text-[180px]">02</h1>
+            <div class="flex flex-col items-start justify-evenly w-full z-10 p-10 space-y-3">
+                <h2 class="font-bold font-sans text-3xl w-1/2 text-black">Interior Design</h2>   
+                <p class="font-normal font-sans text-black text-[12px] w-[90%]">Menghadirkan ruang interior yang nyaman, estetis, dan mendukung gaya hidup modern tanpa mengabaikan fungsi utama.</p> 
+            </div>    
+        </div>
+        <div class=" relative w-full h-[200px] rounded-3xl col-span-2 shadow-[0_10px_10px_rgba(0,0,0,0.1)] overflow-hidden before:content-[''] before:absolute before:top-[-70px] before:left-[-70px] before:w-[300px] before:h-[300px] before:bg-[#efefef] before:rounded-full before:z-0 flex flex-col items-center justify-center" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="400">
+            <h1 class="absolute top-[-100px] right-[-20px] text-[#BBA867] font-bold font-serif text-[180px]">03</h1>
+            <div class="flex flex-col items-start justify-evenly w-full z-10 p-10 space-y-3">
+                <h2 class="font-bold font-sans text-3xl w-1/2 text-black">Urban Planning</h2>   
+                <p class="font-normal font-sans text-black text-[12px] w-[90%]">Menyusun rencana tata kota dan ruang publik yang berkelanjutan, ramah lingkungan, dan meningkatkan kualitas hidup masyarakat.</p> 
+            </div>    
+        </div>
+        <div class=" relative w-full h-[200px] rounded-3xl col-span-2 shadow-[0_10px_10px_rgba(0,0,0,0.1)] overflow-hidden before:content-[''] before:absolute before:top-[-70px] before:left-[-70px] before:w-[300px] before:h-[300px] before:bg-[#efefef] before:rounded-full before:z-0 flex flex-col items-center justify-center" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="500">
+            <h1 class="absolute top-[-100px] right-[-20px] text-[#BBA867] font-bold font-serif text-[180px]">04</h1>
+            <div class="flex flex-col items-start justify-evenly w-full z-10 p-10 space-y-3">
+                <h2 class="font-bold font-sans text-3xl w-1/2 text-black pr-4">Contruction Management</h2>   
+                <p class="font-normal font-sans text-black text-[12px] w-[90%]">Mengelola dan mengawasi setiap tahap pembangunan agar sesuai desain, tepat waktu, dan efisien dalam anggaran.</p> 
+            </div>    
+        </div>
+    </section>
+    <section id="projects" class="grid grid-cols-4 gap-4 my-20 px-20 w-full h-auto" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="600">
+        <div class="col-span-2 flex flex-col items-start justify-center space-y-4 text-justify px-15">
+            <h2 class="font-serif text-7xl font-semibold"> <span class="text-[#BBA867]">Our</span> Projects</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ullam repudiandae sapiente quibusdam, impedit, porro suscipit illo dolorum, a voluptas nihil hic cupiditate molestiae. Eaque sequi est necessitatibus natus tempora aspernatur!</p>
+        </div>
+        <div class="  group relative bg-[url(img/g1.jpg)] bg-cover bg-center w-full h-[300px] col-span-1 shadow-[0_7px_13px_rgba(0,0,0,0.1)] rounded-3xl transition-all duration-700 ease-in-out overflow-hidden cursor-pointer" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="200">
+            <div class="absolute bottom-[-150px] w-full h-[150px] bg-white/20 backdrop-blur rounded-t-full flex flex-col items-center justify-center border-t-4 border-[#BBA867]/60 group-hover:bottom-[-30px] transition-all duration-700 ease-in-out ">
+                <h2 class="text-[18px] font-semibold font-serif text-white">California, America</h2>
+                <p class="max-w-[200px] text-[10px] text-center text-white">Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae, eos?</p>
+            </div>    
+        </div>
+        <div class="  group relative bg-[url(img/g5.jpg)] bg-cover bg-center w-full h-[300px] col-span-1 shadow-[0_7px_13px_rgba(0,0,0,0.1)] rounded-3xl transition-all duration-700 ease-in-out overflow-hidden cursor-pointer" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="300">
+            <div class="absolute bottom-[-150px] w-full h-[150px] bg-white/20 backdrop-blur rounded-t-full flex flex-col items-center justify-center border-t-4 border-[#BBA867]/60 group-hover:bottom-[-30px] transition-all duration-700 ease-in-out  ">
+                <h2 class="text-[18px] font-semibold font-serif text-white">California, America</h2>
+                <p class="max-w-[200px] text-[10px] text-center text-white">Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae, eos?</p>
+            </div>  
+        </div>
+        <div class=" group relative bg-[url(img/g3.jpg)] bg-cover bg-center w-full h-[300px] col-span-1 shadow-[0_7px_13px_rgba(0,0,0,0.1)] rounded-3xl transition-all duration-700 ease-in-out overflow-hidden cursor-pointer" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="400">
+             <div class="absolute bottom-[-150px] w-full h-[150px] bg-white/20 backdrop-blur rounded-t-full flex flex-col items-center justify-center border-t-4 border-[#BBA867]/60 group-hover:bottom-[-30px] transition-all duration-700 ease-in-out ">
+                <h2 class="text-[18px] font-semibold font-serif text-white ">California, America</h2>
+                <p class="max-w-[200px] text-[10px] text-center text-white ">Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae, eos?</p>
+            </div> 
+        </div>
+        <div class=" group relative bg-[url('img/g4.jpg')] bg-bottom bg-cover w-full h-[300px] col-span-3 shadow-[0_7px_13px_rgba(0,0,0,0.1)] rounded-3xl transition-all duration-900 ease-in-out overflow-hidden cursor-pointer" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="500">
+            <div class="absolute right-[-350px] bottom-0 w-[300px] h-full bg-white/20 backdrop-blur rounded-tl-full rounded-bl-full flex flex-col items-center justify-center border-x-8 border-[#BBA867]/60 group-hover:right-[-25px] transition-all duration-900 ease-in-out ">
+                <h2 class="text-[20px] font-semibold font-serif text-left text-white ">California, America</h2>
+                <p class="max-w-[200px] text-[12px] text-left text-white ">Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae, eos?</p>
+            </div> 
+        </div>
+    </section>
+    <section id="testimoni" class="w-full my-30 px-[200px]">
+        <div class=" relative flex items-center justify-between text-center px-20 pb-20 w-full h-[350px] bg-white rounded-4xl shadow-[0_9px_20px_rgba(0,0,0,0.1)] " data-aos="fade-up" data-aos-duration="2500">
+            <div class="absolute bg-[url(img/t1.jpg)] bg-cover bg-center w-[350px] h-[350px] top-[70px] right-[70px] shadow-[0_7px_13px_rgba(0,0,0,0.1)] rounded-3xl z-10 "></div>
+            <h2 class="absolute text-[250px] font-serif z-10 right-[370px] text-[#BBA867] text-shadow-[-3px_10px_23px_rgba(0,0,0,0.3)]">"</h2>
+            <div class="w-1/2 flex flex-col items-start justify-between pt-25 space-y-10">
+                <p class="text-justify font-semibold text-[18px] text-[#BBA867] ">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ab sapiente culpa repellat similique assumenda quo, minima molestiae fuga soluta veritatis corrupti voluptatem saepe necessitatibus placeat sint corporis est eligendi quod.</p>
+                <h2 class="text-[28px] font-light font-serif text-black ">Angelina, USA</h2>
+            </div>
+        </div>
+    </section>
+
+    <section id="CTA" class="relative flex items-center justify-between w-full mt-50 mb-30">
+        <div class=" absolute bg-[url(img/cta5.jpg)] bg-cover bg-center w-[50%] h-[500px] rounded-r-[50px] 
+        shadow-[10px_0px_23px_rgba(0,0,0,0.2)] overflow-hidden left-0 top-0 z-10" data-aos="fade-right" data-aos-duration="2500">
+            <div class=" absolute bg-white/20 backdrop-blur w-full h-[100px] bottom-[30px] flex items-center justify-between px-20 py-10">
+                <div class="flex items-center space-x-2 ">
+                    <svg class="w-8 h-8 text-gray-800 dark:text-[#BBA867]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" d="M11.906 1.994a8.002 8.002 0 0 1 8.09 8.421 7.996 7.996 0 0 1-1.297 3.957.996.996 0 0 1-.133.204l-.108.129c-.178.243-.37.477-.573.699l-5.112 6.224a1 1 0 0 1-1.545 0L5.982 15.26l-.002-.002a18.146 18.146 0 0 1-.309-.38l-.133-.163a.999.999 0 0 1-.13-.202 7.995 7.995 0 0 1 6.498-12.518ZM15 9.997a3 3 0 1 1-5.999 0 3 3 0 0 1 5.999 0Z" clip-rule="evenodd"/>
+                    </svg>
+                    <p class="text-white font-serif w-full">Badung, Bali</p>
+                </div>
+                <div class="flex items-center space-x-2 ">
+                   <svg class="w-6 h-6 text-gray-800 dark:text-[#BBA867]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M7.978 4a2.553 2.553 0 0 0-1.926.877C4.233 6.7 3.699 8.751 4.153 10.814c.44 1.995 1.778 3.893 3.456 5.572 1.68 1.679 3.577 3.018 5.57 3.459 2.062.456 4.115-.073 5.94-1.885a2.556 2.556 0 0 0 .001-3.861l-1.21-1.21a2.689 2.689 0 0 0-3.802 0l-.617.618a.806.806 0 0 1-1.14 0l-1.854-1.855a.807.807 0 0 1 0-1.14l.618-.62a2.692 2.692 0 0 0 0-3.803l-1.21-1.211A2.555 2.555 0 0 0 7.978 4Z"/>
+                    </svg>
+                    <p class="text-white font-serif w-full">+62 819-127-994-18</p>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <svg class="w-6 h-6 text-gray-800 dark:text-[#BBA867]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M2.038 5.61A2.01 2.01 0 0 0 2 6v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6c0-.12-.01-.238-.03-.352l-.866.65-7.89 6.032a2 2 0 0 1-2.429 0L2.884 6.288l-.846-.677Z"/>
+                    <path d="M20.677 4.117A1.996 1.996 0 0 0 20 4H4c-.225 0-.44.037-.642.105l.758.607L12 10.742 19.9 4.7l.777-.583Z"/>
+                    </svg>
+                    <p class="text-white font-serif w-full">arcdesignstd@gmail.com</p>
+                </div>
+            </div>
+        </div>
+        <div class=" relative bg-white  h-[500px] w-full flex items-start justify-evenly flex-col pl-[750px]" data-aos="fade-left" data-aos-duration="1500">
+            <h1 class="text-5xl font-light font-serif text-black">Get In <span class="text-[#BBA867] font-semibold">Touch</span></h1>
+            <form action="" class="flex flex-col space-y-4 w-full z-20">
+                <label for="nama" class="block mb-2 font-extralight text-black text-[20px]">Nama</label>
+                <input id="nama" type="text" 
+                class="w-[90%] bg-white border-2 border-[#BBAA67]/40 rounded-2xl h-[40px] px-4
+                        focus:outline-none focus:border-[#BBA867] focus:ring-2 focus:ring-[#BBA867]/40
+                        transition-all duration-300 ease-in-out" 
+                placeholder="Masukkan nama Anda">
+                <label for="" class="block mb-2 font-extralight text-black text-[20px]">Email</label>
+                <input id="email" type="email" 
+                class="w-[90%] bg-white border-2 border-[#BBAA67]/40 rounded-2xl h-[40px] px-4
+                        focus:outline-none focus:border-[#BBA867] focus:ring-2 focus:ring-[#BBA867]/40
+                        transition-all duration-300 ease-in-out" 
+                placeholder="Masukkan email Anda">
+                <label for="" class="block mb-2 font-extralight text-black text-[20px]">Pesan</label>
+                <textarea id="pesan" name="pesan" cols="10" rows="3" 
+                class="w-[90%] bg-white border-2 border-[#BBAA67]/40 rounded-2xl px-4 py-2
+                focus:outline-none focus:border-[#BBA867] focus:ring-2 focus:ring-[#BBA867]/40">
+                </textarea> 
+                <button class="text-[#BBA867] w-[90%] h-[50px] rounded-2xl bg-[#fff] border-2 border-[#BBA867] font-serif text-2xl cursor-pointer">Send</button>           
+            </form>
+        </div>
+    </section>
+
+    <footer id="footer" class=" relative w-full bg-[#121212] h-[250px] rounded-t-full shadow-[0_-10px_30px_rgba(0,0,0,0.2)] flex flex-col items-center justify-center space-y-[20px]" data-aos="fade-up" data-aos-duration="1500">
+        <h1 class="text-3xl font-semibold font-serif text-white border-b-2 w-[400px] text-center py-3 border-[#BBA867]" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="300">ArcDesign.<span class="text-[#BBA867]">Std</span></h1>
+        <ul class="flex space-x-4 items-center justify-evenly w-[30%] text-white font-semibold ">
+            <a href="#about" class="relative after:w-0 hover:after:w-full after:h-1 after:absolute after:block after:rounded-full after:transition-all after:duration-500 cursor-pointer after:ease-in-out after:bg-[#BBA867] focus:after:w-full" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="400">About</a>
+            <a href="#ourService" class=" relative after:w-0 hover:after:w-[92px] after:h-1 after:absolute after:block after:rounded-full after:transition-all after:duration-500 cursor-pointer after:ease-in-out after:bg-[#BBA867] focus:after:w-full" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="500">Our Services</a>
+            <a href="#portfolio" class=" relative after:w-0 hover:after:w-[55px] after:h-1 after:absolute after:block after:rounded-full after:transition-all after:duration-500 cursor-pointer after:ease-in-out after:bg-[#BBA867] focus:after:w-full" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="600">Project</a>
+            <a href="#testimonial" class=" relative after:w-0 hover:after:w-[90px] after:h-1 after:absolute after:block after:rounded-full after:transition-all after:duration-500 cursor-pointer after:ease-in-out after:bg-[#BBA867] focus:after:w-full" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="700">Testimonials</a>
+        </ul>
+        <div class=" flex items-center space-x-4">
+            <div class="flex items-center space-x-1" data-aos="fade-up" data-aos-duration="1500" >
+                <svg class="w-6 h-6 text-gray-800 dark:text-[#BBA867]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path fill="currentColor" fill-rule="evenodd" d="M3 8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Zm5-3a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8Zm7.597 2.214a1 1 0 0 1 1-1h.01a1 1 0 1 1 0 2h-.01a1 1 0 0 1-1-1ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-5 3a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z" clip-rule="evenodd"/>
+                </svg>
+                <p class="text-white font-sans">@ArcDesign.Std</p>
+            </div>
+            <div class="flex items-center space-x-1" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="600">
+                <svg class="w-6 h-6 text-gray-800 dark:text-[#BBA867]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M13.795 10.533 20.68 2h-3.073l-5.255 6.517L7.69 2H1l7.806 10.91L1.47 22h3.074l5.705-7.07L15.31 22H22l-8.205-11.467Zm-2.38 2.95L9.97 11.464 4.36 3.627h2.31l4.528 6.317 1.443 2.02 6.018 8.409h-2.31l-4.934-6.89Z"/>
+                </svg>
+                <p class="text-white font-sans">@ArcDesign.Std</p>
+            </div>
+            <div class="flex items-center space-x-1" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="700">
+                <svg class="w-6 h-6 text-gray-800 dark:text-[#BBA867]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" d="M21.7 8.037a4.26 4.26 0 0 0-.789-1.964 2.84 2.84 0 0 0-1.984-.839c-2.767-.2-6.926-.2-6.926-.2s-4.157 0-6.928.2a2.836 2.836 0 0 0-1.983.839 4.225 4.225 0 0 0-.79 1.965 30.146 30.146 0 0 0-.2 3.206v1.5a30.12 30.12 0 0 0 .2 3.206c.094.712.364 1.39.784 1.972.604.536 1.38.837 2.187.848 1.583.151 6.731.2 6.731.2s4.161 0 6.928-.2a2.844 2.844 0 0 0 1.985-.84 4.27 4.27 0 0 0 .787-1.965 30.12 30.12 0 0 0 .2-3.206v-1.516a30.672 30.672 0 0 0-.202-3.206Zm-11.692 6.554v-5.62l5.4 2.819-5.4 2.801Z" clip-rule="evenodd"/>
+                </svg>
+                <p class="text-white font-sans">@ArcDesign.channel</p>
+            </div>
+        </div>
+        <div class=" absolute bottom-0 w-full bg-[#BBA867] h-[20px] flex items-center justify-center py-2"data-aos="fade-up" data-aos-duration="1500" data-aos-delay="300">
+            <p class="text-white font-sans">Copyright © 2023 ArcDesign</p>
+        </div>
+    </footer>
+<script src="js/script.js"></script>
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+AOS.init();
+</script>
+</body>
+</html>
